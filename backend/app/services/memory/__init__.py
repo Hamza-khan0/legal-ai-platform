@@ -1,0 +1,1 @@
+"""Temporary memory abstractions."""

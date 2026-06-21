@@ -1,0 +1,38 @@
+repos:
+  - repo: local
+    hooks:
+      - id: backend-ruff-check
+        name: backend ruff check
+        entry: bash -c 'cd backend && ruff check .'
+        language: system
+        pass_filenames: false
+      - id: backend-ruff-format-check
+        name: backend ruff format check
+        entry: bash -c 'cd backend && ruff format --check .'
+        language: system
+        pass_filenames: false
+      - id: backend-mypy
+        name: backend mypy
+        entry: bash -c 'cd backend && mypy .'
+        language: system
+        pass_filenames: false
+      - id: pinecone-ruff-check
+        name: pinecone ruff check
+        entry: bash -c 'cd database-pinecone && ruff check .'
+        language: system
+        pass_filenames: false
+      - id: pinecone-ruff-format-check
+        name: pinecone ruff format check
+        entry: bash -c 'cd database-pinecone && ruff format --check .'
+        language: system
+        pass_filenames: false
+      - id: pinecone-mypy
+        name: pinecone mypy
+        entry: bash -c 'cd database-pinecone && mypy .'
+        language: system
+        pass_filenames: false
+      - id: frontend-lint
+        name: frontend eslint
+        entry: bash -c 'cd frontend && npm run lint'
+        language: system
+        pass_filenames: false
